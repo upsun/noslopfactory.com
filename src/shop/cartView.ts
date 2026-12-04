@@ -16,7 +16,7 @@ import {
   type Model,
   type Surface,
 } from './cart';
-import { cartRouter, catalogRouter, productRouter } from './route';
+import { cartRouter, catalogRouter, productHref } from './route';
 import { arrow, bag, hidden, orderTotalsView } from './view';
 
 type H = HtmlBuilder<Message>;
@@ -112,10 +112,7 @@ export const cartItemsView = Submodel.defineView<
           Option.fromNullishOr(findProduct(model.products, line.productId)),
           (product) => {
             const variant = `${colorLabel(line.color)} / ${line.size}`;
-            const productLink = productRouter({
-              productId: product.id,
-              color: Option.none(),
-            });
+            const productLink = productHref(product);
             return h.keyed('li')(
               lineKey(line),
               [h.Class('cart-item')],

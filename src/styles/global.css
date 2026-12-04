@@ -150,6 +150,14 @@ em {
 .skip-link:focus {
   top: 16px;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .button {
   display: inline-flex;
   align-items: center;
@@ -726,6 +734,17 @@ em {
   color: var(--n6-muted-light);
   font-size: 12px;
   line-height: 2;
+}
+.noscript-note {
+  padding-bottom: 56px;
+}
+.product-more {
+  margin-top: 32px;
+}
+.product-more a {
+  color: var(--n6-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .demo-disclosure {
   display: flex;

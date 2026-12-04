@@ -620,7 +620,7 @@ const productView = (model: Model, h: H): Html =>
               slotId: 'product-page',
               model: productPage,
               view: ProductPage.view,
-              viewInputs: { product },
+              viewInputs: { product, products: model.cart.products },
               toParentMessage: (message) =>
                 Message.GotProductMessage({ message }),
             }),
