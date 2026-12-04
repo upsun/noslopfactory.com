@@ -4,7 +4,12 @@ import { Option } from 'effect';
 import { Scene, Story } from 'foldkit';
 import { fromString, type Url } from 'foldkit/url';
 import { describe, expect, it } from 'vitest';
-import { encodeCart, encodeOrder, createOrder } from '../lib/cart';
+import {
+  encodeCart,
+  encodeOrder,
+  createOrder,
+  type CartLine,
+} from '../lib/cart';
 import { products } from '../test/catalog';
 import * as Cart from './cart';
 import {
@@ -38,7 +43,7 @@ const url = (path: string): Url =>
 const shopAt = (
   path: string,
   state: Readonly<{
-    lines?: ReadonlyArray<typeof line>;
+    lines?: ReadonlyArray<CartLine>;
     isStorageBlocked?: boolean;
     hasReceipt?: boolean;
   }> = {},
@@ -234,7 +239,8 @@ describe('views', () => {
         inside(
           role('complementary'),
           expectView(text('$64')).toExist(),
-          expectView(text('$73')).toExist(),
+          expectView(text('$0')).toExist(),
+          expectView(text('$73')).toBeAbsent(),
         ),
         type(quantity, '150'),
         expectView(text(/Use a whole number from 1 to 99/)).toExist(),
@@ -243,6 +249,107 @@ describe('views', () => {
         expectView(quantity).toHaveValue('2'),
         expectView(quantity).toHaveAttr('aria-invalid', 'false'),
         expectView(text(/Quantity restored to 2/)).toExist(),
+      ),
+    );
+  });
+
+  it('shows free-shipping progress on the cart page and updates it across the threshold', () => {
+    const quantity = label('Quantity for The agreement tee, Black / M');
+    const bar = role('progressbar');
+    Scene.scene(
+      { update, view },
+      Scene.given(shopAt('/shop/cart', { lines: [line] })),
+      inside(
+        role('complementary'),
+        expectView(bar).toHaveAttr('aria-valuenow', '80'),
+        expectView(bar).toHaveAttr('aria-valuemin', '0'),
+        expectView(bar).toHaveAttr('aria-valuemax', '100'),
+        expectView(bar).toHaveAttr(
+          'aria-valuetext',
+          'Add $8 to get free shipping',
+        ),
+        expectView(text('Add $8 to get free shipping')).toExist(),
+        expectView(text('$9')).toExist(),
+        expectView(text('$41')).toExist(),
+      ),
+      inside(
+        role('main'),
+        type(quantity, '2'),
+        Scene.Command.resolve(Cart.SaveCart, Cart.Message.SucceededSaveCart()),
+        blur(quantity),
+      ),
+      inside(
+        role('complementary'),
+        expectView(bar).toHaveAttr('aria-valuenow', '100'),
+        expectView(text('Free shipping unlocked')).toExist(),
+        expectView(text('$0')).toExist(),
+        expectView(text('$9')).toBeAbsent(),
+      ),
+      inside(
+        role('main'),
+        type(quantity, '1'),
+        Scene.Command.resolve(Cart.SaveCart, Cart.Message.SucceededSaveCart()),
+        blur(quantity),
+      ),
+      inside(
+        role('complementary'),
+        expectView(bar).toHaveAttr('aria-valuenow', '80'),
+        expectView(text('Add $8 to get free shipping')).toExist(),
+        expectView(text('$41')).toExist(),
+      ),
+    );
+  });
+
+  it('shows free-shipping progress in the mini cart and hides it for an empty cart', () => {
+    Scene.scene(
+      { update, view },
+      Scene.given(shopAt('/shop/products/tee', { lines: [line] })),
+      click(role('button', { name: 'Open cart, 1 item' })),
+      Scene.Command.resolve(
+        Cart.ShowMiniCart,
+        Cart.Message.CompletedShowMiniCart(),
+      ),
+      inside(
+        role('dialog'),
+        expectView(role('progressbar')).toHaveAttr('aria-valuenow', '80'),
+        expectView(text('Add $8 to get free shipping')).toExist(),
+      ),
+    );
+    Scene.scene(
+      { update, view },
+      Scene.given(
+        shopAt('/shop/products/tee', { lines: [{ ...line, quantity: 2 }] }),
+      ),
+      click(role('button', { name: 'Open cart, 2 items' })),
+      Scene.Command.resolve(
+        Cart.ShowMiniCart,
+        Cart.Message.CompletedShowMiniCart(),
+      ),
+      inside(
+        role('dialog'),
+        expectView(role('progressbar')).toHaveAttr('aria-valuenow', '100'),
+        expectView(text('Free shipping unlocked')).toExist(),
+      ),
+    );
+    Scene.scene(
+      { update, view },
+      Scene.given(shopAt('/shop/cart')),
+      expectView(role('progressbar')).toBeAbsent(),
+      expectView(text(/free shipping/i)).toBeAbsent(),
+    );
+  });
+
+  it('charges no shipping at checkout from $40', () => {
+    Scene.scene(
+      { update, view },
+      Scene.given(
+        shopAt('/shop/checkout', { lines: [{ ...line, quantity: 2 }] }),
+      ),
+      inside(
+        role('complementary'),
+        expectView(text('$64')).toExist(),
+        expectView(text('$0')).toExist(),
+        expectView(text('$9')).toBeAbsent(),
       ),
     );
   });

@@ -8,10 +8,12 @@ import {
   encodeCart,
   encodeOrder,
   lineKey,
+  freeShippingProgress,
   removeLine,
   restoreLines,
   restoreOrder,
   setQuantity,
+  shippingFor,
   type CartLine,
 } from './cart';
 import { money } from './catalog';
@@ -64,8 +66,8 @@ describe('variant-aware cart', () => {
     lines = add(lines, 'tee', 'off-white', 'M');
     expect(cartTotals(lines, products)).toEqual({
       subtotalCents: 7600,
-      shippingCents: 900,
-      totalCents: 8500,
+      shippingCents: 0,
+      totalCents: 7600,
     });
     lines = lines.reduce(
       (rest, item) => removeLine(rest, lineKey(item)),
@@ -75,6 +77,75 @@ describe('variant-aware cart', () => {
       subtotalCents: 0,
       shippingCents: 0,
       totalCents: 0,
+    });
+  });
+
+  it('waives shipping from a $40 product subtotal, ignoring the shipping fee itself', () => {
+    let lines = add([], 'tee', 'black', 'M');
+    expect(cartTotals(lines, products)).toEqual({
+      subtotalCents: 3200,
+      shippingCents: 900,
+      totalCents: 4100,
+    });
+    lines = add(lines, 'sticker', 'off-white', 'One format', 2);
+    expect(cartTotals(lines, products)).toEqual({
+      subtotalCents: 4000,
+      shippingCents: 0,
+      totalCents: 4000,
+    });
+    lines = setQuantity(lines, lineKey(line), 2);
+    expect(cartTotals(lines, products)).toEqual({
+      subtotalCents: 7200,
+      shippingCents: 0,
+      totalCents: 7200,
+    });
+    lines = setQuantity(lines, lineKey(line), 1);
+    lines = setQuantity(lines, lineKey(lines[1]!), 1);
+    expect(cartTotals(lines, products)).toEqual({
+      subtotalCents: 3600,
+      shippingCents: 900,
+      totalCents: 4500,
+    });
+    lines = removeLine(lines, lineKey(line));
+    expect(cartTotals(lines, products)).toEqual({
+      subtotalCents: 400,
+      shippingCents: 900,
+      totalCents: 1300,
+    });
+  });
+
+  it('decides shipping from the subtotal and whether the cart has lines', () => {
+    expect(shippingFor(0, false)).toBe(0);
+    expect(shippingFor(3999, true)).toBe(900);
+    expect(shippingFor(4000, true)).toBe(0);
+    expect(shippingFor(9000, true)).toBe(0);
+  });
+
+  it('reports progress toward free shipping, capped at 100%', () => {
+    expect(freeShippingProgress(0)).toEqual({
+      remainingCents: 4000,
+      percent: 0,
+      isUnlocked: false,
+    });
+    expect(freeShippingProgress(3200)).toEqual({
+      remainingCents: 800,
+      percent: 80,
+      isUnlocked: false,
+    });
+    expect(freeShippingProgress(3250)).toEqual({
+      remainingCents: 750,
+      percent: 81,
+      isUnlocked: false,
+    });
+    expect(freeShippingProgress(4000)).toEqual({
+      remainingCents: 0,
+      percent: 100,
+      isUnlocked: true,
+    });
+    expect(freeShippingProgress(9000)).toEqual({
+      remainingCents: 0,
+      percent: 100,
+      isUnlocked: true,
     });
   });
 
@@ -180,19 +251,50 @@ describe('browser persistence format', () => {
 });
 
 describe('simulated checkout', () => {
-  it('creates a stable receipt snapshot with shipping', () => {
+  it('creates a stable receipt snapshot with shipping below $40', () => {
     const lines = add(
-      add([], 'tee', 'black', 'M', 2),
+      add([], 'tee', 'black', 'M'),
       'sticker',
       'off-white',
       'One format',
     );
     const receipt = order(lines);
-    expect(receipt.totalCents).toBe(7700);
+    expect(receipt.totalCents).toBe(4500);
     expect(receipt.shippingCents).toBe(900);
     expect(receipt.lines[0]?.title).toBe(shirt.title);
     expect(receipt.lines[0]?.image).toBe('/products/right-black.webp');
     expect(restoreOrder(encodeOrder(receipt))).toEqual(Option.some(receipt));
+  });
+
+  it('stores free shipping on receipts from $40', () => {
+    const exact = order(
+      add(
+        add([], 'tee', 'black', 'M'),
+        'sticker',
+        'off-white',
+        'One format',
+        2,
+      ),
+    );
+    expect(exact.shippingCents).toBe(0);
+    expect(exact.totalCents).toBe(4000);
+    const receipt = order(
+      add(
+        add([], 'tee', 'black', 'M', 2),
+        'sticker',
+        'off-white',
+        'One format',
+      ),
+    );
+    expect(receipt.shippingCents).toBe(0);
+    expect(receipt.totalCents).toBe(6800);
+    expect(restoreOrder(encodeOrder(receipt))).toEqual(Option.some(receipt));
+  });
+
+  it('preserves older receipts that charged shipping above $40', () => {
+    const current = order(add([], 'tee', 'black', 'M', 2), 'DEMO-OLDER');
+    const older = { ...current, shippingCents: 900, totalCents: 7300 };
+    expect(restoreOrder(JSON.stringify(older))).toEqual(Option.some(older));
   });
 
   it('creates no receipt for an empty cart or a stale line', () => {

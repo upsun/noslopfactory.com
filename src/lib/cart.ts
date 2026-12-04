@@ -13,6 +13,7 @@ export const CART_KEY = 'noslopfactory.cart.v1';
 export const ORDER_KEY = 'noslopfactory.order.v1';
 export const MAX_QUANTITY = 99;
 export const SHIPPING_CENTS = 900;
+export const FREE_SHIPPING_THRESHOLD_CENTS = 4000;
 const MAX_SAVED_LINES = 500;
 
 const Quantity = Schema.Int.check(
@@ -204,9 +205,39 @@ export const itemCount = (lines: ReadonlyArray<CartLine>) =>
 
 export interface Totals {
   subtotalCents: number;
-  shippingCents: number;
+  shippingCents: 0 | typeof SHIPPING_CENTS;
   totalCents: number;
 }
+
+/** Shipping depends on the product subtotal only, never on the total including shipping. */
+export const shippingFor = (
+  subtotalCents: number,
+  hasLines: boolean,
+): 0 | typeof SHIPPING_CENTS =>
+  !hasLines || subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS
+    ? 0
+    : SHIPPING_CENTS;
+
+export interface FreeShippingProgress {
+  remainingCents: number;
+  percent: number;
+  isUnlocked: boolean;
+}
+
+/** How close a product subtotal is to free shipping. The percent is capped at 100. */
+export const freeShippingProgress = (
+  subtotalCents: number,
+): FreeShippingProgress => ({
+  remainingCents: Math.max(0, FREE_SHIPPING_THRESHOLD_CENTS - subtotalCents),
+  percent: Math.min(
+    100,
+    Math.max(
+      0,
+      Math.floor((subtotalCents * 100) / FREE_SHIPPING_THRESHOLD_CENTS),
+    ),
+  ),
+  isUnlocked: subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS,
+});
 
 export function cartTotals(
   lines: ReadonlyArray<CartLine>,
@@ -218,7 +249,7 @@ export function cartTotals(
       (findProduct(products, line.productId)?.priceCents ?? 0) * line.quantity,
     0,
   );
-  const shippingCents = lines.length ? SHIPPING_CENTS : 0;
+  const shippingCents = shippingFor(subtotalCents, lines.length > 0);
   return {
     subtotalCents,
     shippingCents,
@@ -252,12 +283,13 @@ export function createOrder(
       image: productImage(product, line.color).src,
     });
   }
+  const { shippingCents, totalCents } = cartTotals(lines, products);
   return Option.some({
     reference,
     createdAt,
     lines: orderLines,
-    shippingCents: SHIPPING_CENTS,
-    totalCents: cartTotals(lines, products).totalCents,
+    shippingCents,
+    totalCents,
   });
 }
 
