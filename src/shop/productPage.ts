@@ -10,7 +10,7 @@ import {
   productImage,
   type Product,
 } from '../lib/catalog';
-import { cartRouter, catalogRouter } from './route';
+import { cartRouter, catalogRouter, productHref } from './route';
 import { arrow } from './view';
 
 // MODEL
@@ -125,8 +125,8 @@ const radioOption = (
 export const view = Submodel.defineView<
   Model,
   Message,
-  Readonly<{ product: Product }>
->((model, { product }, h) => {
+  Readonly<{ product: Product; products: ReadonlyArray<Product> }>
+>((model, { product, products }, h) => {
   const image =
     model.isShowingBack && product.backImage
       ? product.backImage
@@ -193,7 +193,13 @@ export const view = Submodel.defineView<
                 [h.Class('eyebrow')],
                 [`COLLECTION 001 / ${product.category.toUpperCase()}`],
               ),
-              h.h1([h.Class(product.typography)], [product.slogan]),
+              h.h1(
+                [h.Class(product.typography)],
+                [
+                  h.span([h.Class('visually-hidden')], [`${product.title}: `]),
+                  product.slogan,
+                ],
+              ),
               h.div(
                 [h.Class('product-price')],
                 [
@@ -336,6 +342,30 @@ export const view = Submodel.defineView<
                 [
                   h.span([h.Class('status-dot')], []),
                   'A demo object. Nothing will be charged or shipped.',
+                ],
+              ),
+              h.nav(
+                [
+                  h.Class('product-facts product-more'),
+                  h.AriaLabel('More objects'),
+                ],
+                [
+                  h.h2([h.Class('eyebrow')], ['MORE OBJECTS']),
+                  h.ul(
+                    [],
+                    products
+                      .filter((other) => other.id !== product.id)
+                      .map((other) =>
+                        h.keyed('li')(
+                          other.id,
+                          [],
+                          [
+                            h.a([h.Href(productHref(other))], [other.title]),
+                            ` / ${other.slogan}`,
+                          ],
+                        ),
+                      ),
+                  ),
                 ],
               ),
             ],

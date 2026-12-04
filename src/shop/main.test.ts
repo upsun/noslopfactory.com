@@ -187,8 +187,14 @@ describe('views', () => {
       { update, view },
       Scene.given(shopAt('/shop/products/tee')),
       expectView(
-        role('heading', { name: 'You’re absolutely right.' }),
+        role('heading', {
+          name: 'The agreement tee: You’re absolutely right.',
+        }),
       ).toExist(),
+      expectView(role('link', { name: 'The fix sticker' })).toHaveAttr(
+        'href',
+        '/shop/products/sticker/',
+      ),
       expectView(role('button', { name: 'Select a size $32' })).toBeDisabled(),
       change(Scene.selector('input[name="size"][value="M"]'), 'M'),
       click(role('button', { name: 'Add to cart $32' })),
@@ -308,7 +314,7 @@ describe('views', () => {
       click(role('button', { name: 'Off-white The agreement tee' })),
       expectView(role('link', { name: 'View The agreement tee' })).toHaveAttr(
         'href',
-        '/shop/products/tee?color=off-white',
+        '/shop/products/tee/?color=off-white',
       ),
     );
   });

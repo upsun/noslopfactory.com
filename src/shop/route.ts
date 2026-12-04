@@ -2,7 +2,7 @@ import { Option, Schema, pipe } from 'effect';
 import { Route } from 'foldkit';
 import { defineRouteUnion, literal, string } from 'foldkit/route';
 import type { Url } from 'foldkit/url';
-import type { Color } from '../lib/catalog';
+import type { Color, Product } from '../lib/catalog';
 
 export const SHOP_PATH = '/shop';
 
@@ -66,5 +66,12 @@ export const urlToAppRoute = (url: Url) =>
 export const isShopPath = (pathname: string) =>
   pathname === SHOP_PATH || pathname.startsWith(`${SHOP_PATH}/`);
 
-export const productHref = (productId: string, color: Color) =>
-  productRouter({ productId, color: Option.some(color) });
+/** The trailing slash matches the URL static hosting serves the page at. The
+ *  query names the color only when it is not the product's default. */
+export const productHref = (
+  product: Pick<Product, 'id' | 'colors'>,
+  color: Color = product.colors[0]!,
+) => {
+  const path = `${productRouter({ productId: product.id, color: Option.none() })}/`;
+  return color === product.colors[0] ? path : `${path}?color=${color}`;
+};

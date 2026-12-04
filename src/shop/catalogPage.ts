@@ -104,7 +104,7 @@ const productCardView = (
 ): Html => {
   const color = previewColor(model, product);
   const image = productImage(product, color);
-  const href = productHref(product.id, color);
+  const href = productHref(product, color);
   return h.keyed('article')(
     product.id,
     [h.Class('product-card')],

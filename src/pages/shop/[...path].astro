@@ -4,15 +4,20 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CatalogData from '../../components/CatalogData.astro';
 import Footer from '../../components/Footer.astro';
+import { renderShopPage } from '../../shop/staticRender';
 
 // Keep this list in sync with the routes in src/shop/route.ts.
 export const getStaticPaths = (async () => {
   const products = await getCollection('products');
   return [
-    { params: { path: undefined }, props: { title: 'The shop' } },
+    {
+      params: { path: undefined },
+      props: { title: 'The shop', isPrerendered: true },
+    },
     ...['cart', 'checkout', 'confirmation'].map((path) => ({
       params: { path },
       props: {
+        isPrerendered: false,
         title:
           path === 'cart'
             ? 'Your cart'
@@ -23,11 +28,22 @@ export const getStaticPaths = (async () => {
     })),
     ...products.map((product) => ({
       params: { path: `products/${product.id}` },
-      props: { title: product.data.title },
+      props: { title: product.data.title, isPrerendered: true },
     })),
   ];
 }) satisfies GetStaticPaths;
-const { title } = Astro.props;
+const { title, isPrerendered } = Astro.props;
+
+// The catalog and product pages carry their real content, so search engines
+// read it without JavaScript. Cart pages depend on the visitor's saved cart.
+const prerendered = isPrerendered
+  ? await renderShopPage(
+      (await getCollection('products'))
+        .map(({ id, data }) => ({ id, ...data }))
+        .sort((a, b) => a.order - b.order),
+      new URL(Astro.url.pathname, Astro.site),
+    )
+  : undefined;
 ---
 
 <BaseLayout
@@ -35,23 +51,35 @@ const { title } = Astro.props;
   description="Shirts, caps, and stickers for the human in the loop. A demo shop with real skepticism and imaginary orders."
 >
   <CatalogData />
-  <div id="shop-root">
-    <div class="shop-loading wrap">
-      <span class="eyebrow">NOSLOPFACTORY / THE SHOP</span>
-      <p>
-        Gathering our thoughts<span aria-hidden="true">…</span>
-      </p>
+  {prerendered !== undefined ? (
+    <div id="shop-root" set:html={prerendered} />
+  ) : (
+    <div id="shop-root">
+      <div class="shop-loading wrap">
+        <span class="eyebrow">NOSLOPFACTORY / THE SHOP</span>
+        <p>
+          Gathering our thoughts<span aria-hidden="true">…</span>
+        </p>
+      </div>
     </div>
-  </div>
+  )}
   <noscript>
-    <main class="wrap empty-page" id="main">
-      <h1>The shop needs JavaScript.</h1>
-      <p>
-        Enable JavaScript to browse products, manage your cart, and try the
-        simulated checkout.
+    {prerendered !== undefined ? (
+      <p class="wrap demo-disclosure noscript-note">
+        <span class="status-dot" />
+        Enable JavaScript to add objects to your cart and try the simulated
+        checkout.
       </p>
-      <a href="/">Back to the project</a>
-    </main>
+    ) : (
+      <main class="wrap empty-page" id="main">
+        <h1>The shop needs JavaScript.</h1>
+        <p>
+          Enable JavaScript to browse products, manage your cart, and try the
+          simulated checkout.
+        </p>
+        <a href="/">Back to the project</a>
+      </main>
+    )}
   </noscript>
   <Footer />
 </BaseLayout>

@@ -11,6 +11,7 @@ The shop under `/shop` used React, TanStack Router and TanStack Store. G/ asked 
 Astro stays the site framework and the owner of product content. Astro still prerenders every shop entry path. Each page embeds the validated catalog as a JSON block, and the browser programs decode it with Effect Schema.
 
 - The shop is one Foldkit application with URL routing, mounted in `#shop-root`. It owns the page title.
+- At build time, Astro renders the catalog and product pages with the shop view and Foldkit's experimental `renderToString`, with an empty cart. Search engines read that HTML without JavaScript. In the browser, `Runtime.run` replaces it with an identical tree. The shop does not use `Runtime.hydrate`, because hydration takes its Flags from the server render, and the saved cart exists only in the browser. Cart, checkout and confirmation pages keep a loading placeholder, because their content depends on the saved cart.
 - The homepage header is a Foldkit element, mounted in `#site-header-root`. It does not own the URL or the title.
 - Both programs share the cart module in `src/shop/cart.ts`. It holds the cart lines, the last receipt, the storage status and the mini cart state.
 - Browser storage reads happen once at startup, through Flags (startup data). Writes are Commands. A failed read or write sets a storage status in the Model. It does not stop the shop.
