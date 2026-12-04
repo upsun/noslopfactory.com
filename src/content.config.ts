@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { categories, shirtSizes } from './lib/catalog';
-import { articleAccents, articleCategories } from './lib/articles';
+import { articleAccents, articleCategories, authorIds } from './lib/articles';
 
 const color = z.enum(['black', 'off-white']);
 const photo = z.object({
@@ -68,6 +68,7 @@ const articles = defineCollection({
     // A short glyph and a palette color draw the article tile, so articles need no image.
     mark: z.string().min(1).max(3),
     accent: z.enum(articleAccents),
+    author: z.enum(authorIds).default('guillaume-moigneu'),
     draft: z.boolean().default(false),
   }),
 });

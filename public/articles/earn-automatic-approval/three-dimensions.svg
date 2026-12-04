@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="260" viewBox="0 0 660 260" role="img" aria-labelledby="t">
+<title id="t">Three example pull requests rated on blast radius, complexity, and potential damage. A one-line retry policy change is high, low, high. A ten-line lock ordering change is low, high, medium. A 400-line private rename is low on all three.</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#5e6268"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#d8a06d"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="659" height="259" rx="12" fill="#ffffff" stroke="#d4d4d2"/>
+<text x="16" y="30" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="start" fill="#5e6268" letter-spacing="0.08em">THREE EXAMPLE PULL REQUESTS</text>
+<text x="148" y="60" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#08090b">Retry policy</text>
+<text x="148" y="80" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#5e6268">1 line changed</text>
+<rect x="148" y="109" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="178" y="109" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="208" y="109" width="26" height="14" rx="3" fill="#766bff"/>
+<text x="244" y="120.5" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#08090b">High</text>
+<rect x="148" y="149" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="178" y="149" width="26" height="14" rx="3" fill="#ebebe8"/>
+<rect x="208" y="149" width="26" height="14" rx="3" fill="#ebebe8"/>
+<text x="244" y="160.5" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#5e6268">Low</text>
+<rect x="148" y="189" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="178" y="189" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="208" y="189" width="26" height="14" rx="3" fill="#766bff"/>
+<text x="244" y="200.5" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#08090b">High</text>
+<text x="318" y="60" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#08090b">Lock ordering</text>
+<text x="318" y="80" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#5e6268">10 lines changed</text>
+<rect x="318" y="109" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="348" y="109" width="26" height="14" rx="3" fill="#ebebe8"/>
+<rect x="378" y="109" width="26" height="14" rx="3" fill="#ebebe8"/>
+<text x="414" y="120.5" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#5e6268">Low</text>
+<rect x="318" y="149" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="348" y="149" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="378" y="149" width="26" height="14" rx="3" fill="#766bff"/>
+<text x="414" y="160.5" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#08090b">High</text>
+<rect x="318" y="189" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="348" y="189" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="378" y="189" width="26" height="14" rx="3" fill="#ebebe8"/>
+<text x="414" y="200.5" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#5e6268">Medium</text>
+<text x="488" y="60" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#08090b">Private rename</text>
+<text x="488" y="80" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#5e6268">400 lines changed</text>
+<rect x="488" y="109" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="518" y="109" width="26" height="14" rx="3" fill="#ebebe8"/>
+<rect x="548" y="109" width="26" height="14" rx="3" fill="#ebebe8"/>
+<text x="584" y="120.5" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#5e6268">Low</text>
+<rect x="488" y="149" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="518" y="149" width="26" height="14" rx="3" fill="#ebebe8"/>
+<rect x="548" y="149" width="26" height="14" rx="3" fill="#ebebe8"/>
+<text x="584" y="160.5" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#5e6268">Low</text>
+<rect x="488" y="189" width="26" height="14" rx="3" fill="#766bff"/>
+<rect x="518" y="189" width="26" height="14" rx="3" fill="#ebebe8"/>
+<rect x="548" y="189" width="26" height="14" rx="3" fill="#ebebe8"/>
+<text x="584" y="200.5" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#5e6268">Low</text>
+<line x1="16" y1="94" x2="644" y2="94" stroke="#d4d4d2"/>
+<text x="16" y="120.5" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#08090b">Blast radius</text>
+<text x="16" y="160.5" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#08090b">Complexity</text>
+<text x="16" y="200.5" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="start" fill="#08090b">Potential damage</text>
+<line x1="16" y1="210" x2="644" y2="210" stroke="#d4d4d2"/>
+<text x="16" y="236" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#5e6268">The size of the diff predicts none of the three ratings.</text>
+</svg>
