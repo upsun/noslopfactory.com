@@ -24,7 +24,7 @@ const count = String(articles.length).padStart(2, '0');
     </header>
     <div class="articles-toolbar">
       <span class="eyebrow">{count} ARTICLES</span>
-      <span class="eyebrow muted">NEWEST FIRST</span>
+      {articles.length > 1 && <span class="eyebrow muted">NEWEST FIRST</span>}
     </div>
     {articles.length === 0 ? (
       <p class="articles-empty">The first article is still being written.</p>
