@@ -282,6 +282,22 @@
   margin: 6px 0 0;
   font-size: 15px;
 }
+.article-meta__author dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.article-meta__author img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    var(--n6-spectral-violet) 18%,
+    var(--n6-paper)
+  );
+  object-fit: cover;
+}
 .article-meta button {
   padding: 0;
   border: 0;
@@ -453,6 +469,9 @@
     margin: 40px 0 0;
     padding-top: 24px;
     border-top: 1px solid var(--n6-line-light);
+  }
+  .article-meta__author {
+    grid-column: 1 / -1;
   }
   .article-toc {
     display: none;

@@ -6,6 +6,7 @@ import ArticleCard from '../../components/ArticleCard.astro';
 import ArticleTile from '../../components/ArticleTile.astro';
 import { getArticles } from '../../lib/articleQueries';
 import {
+  authors,
   formatArticleDate,
   readingMinutes,
   relatedArticles,
@@ -22,6 +23,7 @@ export const getStaticPaths = (async () => {
 const { article, related } = Astro.props;
 const { title, description, publishedAt, category, mark, accent } =
   article.data;
+const author = authors[article.data.author];
 const { Content, headings } = await render(article);
 const sections = headings.filter((heading) => heading.depth === 2);
 const minutes = readingMinutes(article.body ?? '');
@@ -34,6 +36,7 @@ const isoDate = publishedAt.toISOString().slice(0, 10);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="article:published_time" content={isoDate} />
+    <meta property="article:author" content={author.name} />
   </Fragment>
   <main class="article-page" id="main">
     <article>
@@ -49,6 +52,13 @@ const isoDate = publishedAt.toISOString().slice(0, 10);
           <p class="article-dek">{description}</p>
         </div>
         <dl class="article-meta">
+          <div class="article-meta__author">
+            <dt>Author</dt>
+            <dd>
+              <img src={author.avatar} alt="" width="36" height="36" />
+              <span>{author.name}</span>
+            </dd>
+          </div>
           <div>
             <dt>Category</dt>
             <dd>{category}</dd>

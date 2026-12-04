@@ -8,6 +8,16 @@ export type ArticleCategory = (typeof articleCategories)[number];
 export const articleAccents = ['cyan', 'blue', 'violet', 'warm'] as const;
 export type ArticleAccent = (typeof articleAccents)[number];
 
+/** Article authors. The key is the `author` value in the frontmatter. */
+export const authors = {
+  'guillaume-moigneu': {
+    name: 'Guillaume Moigneu',
+    avatar: '/authors/guillaume-moigneu.webp',
+  },
+} as const;
+export type AuthorId = keyof typeof authors;
+export const authorIds = Object.keys(authors) as [AuthorId, ...AuthorId[]];
+
 /** A silent reader covers about 230 words per minute. */
 const WORDS_PER_MINUTE = 230;
 

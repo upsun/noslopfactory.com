@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="326" viewBox="0 0 660 326" role="img" aria-labelledby="t">
+<title id="t">An illustration of three open pull requests and the modules they reach. Pull request A changes the configuration module and reaches auth and billing. Pull request B changes billing and reaches the configuration module. Their blast radii overlap on billing and configuration. Pull request C changes search and reaches web, with no overlap.</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#5e6268"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#d8a06d"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="659" height="325" rx="12" fill="#ffffff" stroke="#d4d4d2"/>
+<text x="16" y="34" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="start" fill="#5e6268" letter-spacing="0.08em">OPEN PULL REQUESTS</text>
+<text x="264" y="34" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5e6268">auth</text>
+<text x="348" y="34" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5e6268">billing</text>
+<text x="432" y="34" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5e6268">config</text>
+<text x="516" y="34" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5e6268">search</text>
+<text x="600" y="34" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#5e6268">web</text>
+<line x1="16" y1="48" x2="644" y2="48" stroke="#d4d4d2"/>
+<text x="16" y="81" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#08090b">Pull request A</text>
+<text x="16" y="98" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">renames a config key</text>
+<rect x="228" y="68" width="72" height="32" rx="6" fill="#dddaff"/>
+<rect x="312" y="68" width="72" height="32" rx="6" fill="#dddaff"/>
+<rect x="396" y="68" width="72" height="32" rx="6" fill="#766bff"/>
+<rect x="480" y="68" width="72" height="32" rx="6" fill="#f4f4f2"/>
+<rect x="564" y="68" width="72" height="32" rx="6" fill="#f4f4f2"/>
+<text x="16" y="135" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#08090b">Pull request B</text>
+<text x="16" y="152" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">reads the old key</text>
+<rect x="228" y="122" width="72" height="32" rx="6" fill="#f4f4f2"/>
+<rect x="312" y="122" width="72" height="32" rx="6" fill="#766bff"/>
+<rect x="396" y="122" width="72" height="32" rx="6" fill="#dddaff"/>
+<rect x="480" y="122" width="72" height="32" rx="6" fill="#f4f4f2"/>
+<rect x="564" y="122" width="72" height="32" rx="6" fill="#f4f4f2"/>
+<text x="16" y="189" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#08090b">Pull request C</text>
+<text x="16" y="206" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">tunes search ranking</text>
+<rect x="228" y="176" width="72" height="32" rx="6" fill="#f4f4f2"/>
+<rect x="312" y="176" width="72" height="32" rx="6" fill="#f4f4f2"/>
+<rect x="396" y="176" width="72" height="32" rx="6" fill="#f4f4f2"/>
+<rect x="480" y="176" width="72" height="32" rx="6" fill="#766bff"/>
+<rect x="564" y="176" width="72" height="32" rx="6" fill="#dddaff"/>
+<rect x="306" y="60" width="168" height="102" rx="10" fill="none" stroke="#d8a06d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="390" y="234" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="#9a5c24">A and B overlap</text>
+<line x1="16" y1="252" x2="644" y2="252" stroke="#d4d4d2"/>
+<rect x="16" y="266" width="16" height="12" rx="3" fill="#766bff"/>
+<text x="40" y="276" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">changed</text>
+<rect x="120" y="266" width="16" height="12" rx="3" fill="#dddaff"/>
+<text x="144" y="276" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">reached through dependencies</text>
+<text x="644" y="276" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="end" fill="#5e6268">Illustration</text>
+<text x="16" y="306" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#5e6268">Each pull request passes alone. Test A and B together, and score A again after B merges.</text>
+</svg>

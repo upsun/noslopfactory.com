@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="324" viewBox="0 0 660 324" role="img" aria-labelledby="t">
+<title id="t">An illustration of eligibility per source. Agent runbooks A and B both make lint fixes. A has 30 clean merges in 60 days and is eligible. B has two reverts and is blocked. Runbook C has only five merges and has too little history to qualify.</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#5e6268"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#d8a06d"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="659" height="323" rx="12" fill="#ffffff" stroke="#d4d4d2"/>
+<text x="16" y="30" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="start" fill="#5e6268" letter-spacing="0.08em">SOURCE</text>
+<text x="232" y="30" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="start" fill="#5e6268" letter-spacing="0.08em">MERGED CHANGES, LAST 60 DAYS</text>
+<text x="644" y="30" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="end" fill="#5e6268" letter-spacing="0.08em">LANE</text>
+<line x1="16" y1="44" x2="644" y2="44" stroke="#d4d4d2"/>
+<text x="16" y="79" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#08090b">Agent runbook A</text>
+<text x="16" y="97" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">lint fixes</text>
+<line x1="232" y1="86" x2="512" y2="86" stroke="#d4d4d2"/>
+<circle cx="238.0" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="247.2" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="256.5" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="265.7" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="275.0" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="284.2" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="293.4" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="302.7" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="311.9" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="321.2" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="330.4" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="339.7" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="348.9" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="358.1" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="367.4" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="376.6" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="385.9" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="395.1" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="404.3" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="413.6" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="422.8" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="432.1" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="441.3" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="450.6" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="459.8" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="469.0" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="478.3" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="487.5" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="496.8" cy="84" r="3.2" fill="#766bff"/>
+<circle cx="506.0" cy="84" r="3.2" fill="#766bff"/>
+<rect x="524" y="68" width="120" height="32" rx="16" fill="#e6f9fc" stroke="#3fb7ca" stroke-width="1"/>
+<text x="584" y="88" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="#08090b">Eligible</text>
+<text x="16" y="141" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#08090b">Agent runbook B</text>
+<text x="16" y="159" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">lint fixes</text>
+<line x1="232" y1="148" x2="512" y2="148" stroke="#d4d4d2"/>
+<circle cx="238.0" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="247.2" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="256.5" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="265.7" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="275.0" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="284.2" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="293.4" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="302.7" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="311.9" cy="146" r="3.2" fill="#766bff"/>
+<path d="M316.2 141 L 326.2 151 M326.2 141 L 316.2 151" stroke="#d8a06d" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="330.4" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="339.7" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="348.9" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="358.1" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="367.4" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="376.6" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="385.9" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="395.1" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="404.3" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="413.6" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="422.8" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="432.1" cy="146" r="3.2" fill="#766bff"/>
+<path d="M436.3 141 L 446.3 151 M446.3 141 L 436.3 151" stroke="#d8a06d" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="450.6" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="459.8" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="469.0" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="478.3" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="487.5" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="496.8" cy="146" r="3.2" fill="#766bff"/>
+<circle cx="506.0" cy="146" r="3.2" fill="#766bff"/>
+<rect x="524" y="130" width="120" height="32" rx="16" fill="#fbf3ea" stroke="#d8a06d" stroke-width="1"/>
+<text x="584" y="150" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" fill="#9a5c24">Blocked</text>
+<text x="16" y="203" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="start" fill="#08090b">Agent runbook C</text>
+<text x="16" y="221" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">new, few changes</text>
+<line x1="232" y1="210" x2="512" y2="210" stroke="#d4d4d2"/>
+<circle cx="238.0" cy="208" r="3.2" fill="#766bff"/>
+<circle cx="247.2" cy="208" r="3.2" fill="#766bff"/>
+<circle cx="256.5" cy="208" r="3.2" fill="#766bff"/>
+<circle cx="265.7" cy="208" r="3.2" fill="#766bff"/>
+<circle cx="275.0" cy="208" r="3.2" fill="#766bff"/>
+<rect x="524" y="192" width="120" height="32" rx="16" fill="#ffffff" stroke="#d4d4d2" stroke-width="1"/>
+<text x="584" y="212" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle" fill="#5e6268">Too little history</text>
+<line x1="16" y1="250" x2="644" y2="250" stroke="#d4d4d2"/>
+<circle cx="22" cy="272" r="3.2" fill="#766bff"/>
+<text x="32" y="276" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">clean merge</text>
+<path d="M127 268 L 135 278 M135 268 L 127 278" stroke="#d8a06d" stroke-width="2.2" stroke-linecap="round"/>
+<text x="142" y="276" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="start" fill="#5e6268">revert or incident</text>
+<text x="644" y="276" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="end" fill="#5e6268">Illustration. No real data.</text>
+<text x="16" y="304" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#5e6268">Runbooks A and B make the same change. Only their history differs.</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="304" viewBox="0 0 660 304" role="img" aria-labelledby="t">
+<title id="t">Two schematic bar charts of the trouble rate by rating, with no real data. On the left, a rating that sorts: the rate rises from low to medium to high, and the low bar holds the escapes. On the right, a rating that sorts nothing: all three bars have the same height.</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#5e6268"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#d8a06d"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="659" height="303" rx="12" fill="#ffffff" stroke="#d4d4d2"/>
+<text x="56" y="40" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#08090b">A rating that sorts</text>
+<line x1="56" y1="72" x2="56" y2="236" stroke="#d4d4d2"/>
+<line x1="56" y1="236" x2="296" y2="236" stroke="#5e6268"/>
+<text x="46" y="160.0" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="middle" fill="#5e6268" transform="rotate(-90 46 160.0)">Trouble rate</text>
+<rect x="76" y="202.56" width="56" height="33.44" rx="3" fill="#dddaff"/>
+<text x="104" y="256" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="middle" fill="#5e6268">Low</text>
+<rect x="152" y="160.0" width="56" height="76.0" rx="3" fill="#b4aeff"/>
+<text x="180" y="256" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="middle" fill="#5e6268">Medium</text>
+<rect x="228" y="84.0" width="56" height="152.0" rx="3" fill="#766bff"/>
+<text x="256" y="256" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="middle" fill="#5e6268">High</text>
+<text x="380" y="40" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#08090b">A rating that sorts nothing</text>
+<line x1="380" y1="72" x2="380" y2="236" stroke="#d4d4d2"/>
+<line x1="380" y1="236" x2="620" y2="236" stroke="#5e6268"/>
+<text x="370" y="160.0" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" font-weight="400" text-anchor="middle" fill="#5e6268" transform="rotate(-90 370 160.0)">Trouble rate</text>
+<rect x="400" y="152.39999999999998" width="56" height="83.60000000000001" rx="3" fill="#dddaff"/>
+<text x="428" y="256" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="middle" fill="#5e6268">Low</text>
+<rect x="476" y="152.39999999999998" width="56" height="83.60000000000001" rx="3" fill="#b4aeff"/>
+<text x="504" y="256" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="middle" fill="#5e6268">Medium</text>
+<rect x="552" y="152.39999999999998" width="56" height="83.60000000000001" rx="3" fill="#766bff"/>
+<text x="580" y="256" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" font-weight="400" text-anchor="middle" fill="#5e6268">High</text>
+<rect x="72" y="198.56" width="64" height="37.44" rx="5" fill="none" stroke="#d8a06d" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="72" y="118" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#9a5c24">Escapes live here:</text>
+<text x="72" y="134" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#9a5c24">rated low, then trouble</text>
+<path d="M104 142 L 104 194.56" fill="none" stroke="#d8a06d" stroke-width="1.5" marker-end="url(#aw)"/>
+<text x="644" y="288" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="end" fill="#5e6268">Schematic. No real data.</text>
+</svg>

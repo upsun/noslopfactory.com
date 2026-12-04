@@ -53,15 +53,20 @@ Each article is one Markdown file in `src/content/articles/`. The filename is th
 
 The frontmatter sets these fields:
 
-| Field         | Contents                                                                        |
-| ------------- | ------------------------------------------------------------------------------- |
-| `title`       | The article title.                                                              |
-| `description` | One or two sentences, 220 characters at most. Cards and the page intro use it.  |
-| `publishedAt` | The publication date, for example `2026-11-24`. The newest article comes first. |
-| `category`    | `Habits`, `Verification`, or `Perspective`.                                     |
-| `mark`        | One to three characters that the article tile shows instead of a cover image.   |
-| `accent`      | The tile color: `cyan`, `blue`, `violet`, or `warm`.                            |
-| `draft`       | Optional. If it is `true`, only the dev server shows the article.               |
+| Field         | Contents                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------- |
+| `title`       | The article title.                                                                                   |
+| `description` | One or two sentences, 220 characters at most. Cards and the page intro use it.                       |
+| `publishedAt` | The publication date, for example `2026-11-24`. The newest article comes first.                      |
+| `category`    | `Habits`, `Verification`, or `Perspective`.                                                          |
+| `mark`        | One to three characters that the article tile shows instead of a cover image.                        |
+| `accent`      | The tile color: `cyan`, `blue`, `violet`, or `warm`.                                                 |
+| `author`      | Optional. An author key from `authors` in `src/lib/articles.ts`. The default is `guillaume-moigneu`. |
+| `draft`       | Optional. If it is `true`, only the dev server shows the article.                                    |
+
+To add an author, add an entry with a name and an avatar path to `authors` in `src/lib/articles.ts`. Put the avatar, a square image of 192 pixels, in `public/authors/`.
+
+Article diagrams are SVG files in `public/articles/<slug>/`. A script generates the diagrams for `earn-automatic-approval`: run `python3 scripts/article-diagrams/earn-automatic-approval.py public/articles/earn-automatic-approval`.
 
 If an article has two or more `##` headings, they form a contents list beside the article. Screens narrower than 1100px do not show this list. The homepage shows the three newest articles. The reading time counts the words at 230 words per minute.
 

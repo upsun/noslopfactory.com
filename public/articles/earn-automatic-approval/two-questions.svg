@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="260" viewBox="0 0 660 260" role="img" aria-labelledby="t">
+<title id="t">A pull request goes through two separate steps. The findings review asks whether there are defects. The risk assessment, in a separate session, asks how bad a mistake is. Both outputs feed the approval policy.</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#5e6268"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#d8a06d"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="659" height="259" rx="12" fill="#ffffff" stroke="#d4d4d2"/>
+<rect x="16" y="110" width="120" height="56" rx="8" fill="#ffffff" stroke="#d4d4d2" stroke-width="1"/>
+<text x="76" y="143" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#08090b">Pull request</text>
+<text x="176" y="27" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="start" fill="#5e6268" letter-spacing="0.08em">QUESTION 1: DEFECTS</text>
+<rect x="176" y="36" width="200" height="72" rx="8" fill="#ffffff" stroke="#d4d4d2" stroke-width="1"/>
+<text x="276" y="66" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#08090b">Findings review</text>
+<text x="276" y="88" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#5e6268">Did we find defects?</text>
+<text x="176" y="159" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="start" fill="#766bff" letter-spacing="0.08em">QUESTION 2: CONSEQUENCES</text>
+<rect x="176" y="168" width="200" height="72" rx="8" fill="#f3f2ff" stroke="#766bff" stroke-width="1.5"/>
+<text x="276" y="194" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#08090b">Risk assessment</text>
+<text x="276" y="214" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#5e6268">How bad is a mistake?</text>
+<text x="276" y="231" font-family="'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="400" text-anchor="middle" fill="#766bff">separate session</text>
+<rect x="400" y="52" width="124" height="40" rx="20" fill="#ffffff" stroke="#d4d4d2" stroke-width="1"/>
+<text x="462" y="76" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#08090b">Findings</text>
+<rect x="400" y="184" width="124" height="40" rx="20" fill="#f3f2ff" stroke="#766bff" stroke-width="1"/>
+<text x="462" y="208" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#08090b">Rating + reasons</text>
+<rect x="552" y="110" width="92" height="56" rx="8" fill="#ffffff" stroke="#08090b" stroke-width="1.5"/>
+<text x="598" y="134" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#08090b">Approval</text>
+<text x="598" y="151" font-family="Geist, 'Geist Variable', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#08090b">policy</text>
+<path d="M136 130 C 156 130, 152 72, 172 72" fill="none" stroke="#5e6268" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M136 146 C 156 146, 152 204, 172 204" fill="none" stroke="#5e6268" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M376 72 L 396 72" fill="none" stroke="#5e6268" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M376 204 L 396 204" fill="none" stroke="#5e6268" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M524 72 C 544 72, 532 128, 548 128" fill="none" stroke="#5e6268" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M524 204 C 544 204, 532 148, 548 148" fill="none" stroke="#5e6268" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>
