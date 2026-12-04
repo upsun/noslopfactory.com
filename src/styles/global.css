@@ -851,6 +851,30 @@ em {
 .total-row strong {
   font-weight: 500;
 }
+.free-shipping {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.free-shipping__label {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.free-shipping.is-unlocked .free-shipping__label {
+  font-weight: 500;
+}
+.free-shipping__track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--n6-line-light);
+}
+.free-shipping__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--n6-spectral-cyan);
+  transition: width 0.2s;
+}
 .order-summary > .meta {
   margin-top: 12px;
   font-size: 10px;
@@ -1490,6 +1514,9 @@ em {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .free-shipping__fill {
+    transition: none;
   }
   *,
   *::before,

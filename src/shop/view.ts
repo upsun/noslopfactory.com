@@ -1,5 +1,5 @@
 import type { Html, HtmlBuilder } from 'foldkit/html';
-import type { Totals } from '../lib/cart';
+import { freeShippingProgress, type Totals } from '../lib/cart';
 import { money } from '../lib/catalog';
 import { catalogRouter } from './route';
 
@@ -61,6 +61,48 @@ export const orderTotalsView = <M>(
     [h.strong([], [totalLabel]), h.strong([], [money(totals.totalCents)])],
   ),
 ];
+
+/** Progress toward free shipping. `idPrefix` keeps ids unique when several surfaces render it. */
+export const freeShippingView = <M>(
+  h: HtmlBuilder<M>,
+  totals: Totals,
+  idPrefix: string,
+): Html => {
+  if (totals.subtotalCents === 0) return h.empty;
+  const { remainingCents, percent, isUnlocked } = freeShippingProgress(
+    totals.subtotalCents,
+  );
+  const label = isUnlocked
+    ? 'Free shipping unlocked'
+    : `Add ${money(remainingCents)} to get free shipping`;
+  const labelId = `${idPrefix}-free-shipping-label`;
+  return h.div(
+    [h.Class(isUnlocked ? 'free-shipping is-unlocked' : 'free-shipping')],
+    [
+      h.p(
+        [h.Class('free-shipping__label'), h.Id(labelId), h.AriaLive('polite')],
+        [label],
+      ),
+      h.div(
+        [
+          h.Class('free-shipping__track'),
+          h.Role('progressbar'),
+          h.AriaLabelledBy(labelId),
+          h.AriaValuemin(0),
+          h.AriaValuemax(100),
+          h.AriaValuenow(percent),
+          h.AriaValuetext(label),
+        ],
+        [
+          h.div(
+            [h.Class('free-shipping__fill'), h.Style({ width: `${percent}%` })],
+            [],
+          ),
+        ],
+      ),
+    ],
+  );
+};
 
 export const backToCollection = <M>(h: HtmlBuilder<M>) =>
   h.a(

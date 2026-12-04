@@ -210,7 +210,10 @@ describe('simulated checkout', () => {
         expect(cart.lines).toEqual([]);
         expect(
           Option.map(cart.maybeOrder, (order) => order.totalCents),
-        ).toEqual(Option.some(7300));
+        ).toEqual(Option.some(6400));
+        expect(
+          Option.map(cart.maybeOrder, (order) => order.shippingCents),
+        ).toEqual(Option.some(0));
       }),
       Command.expectExact(Cart.SaveOrder, Cart.SaveCart({ lines: [] })),
       Command.resolveAllExact(
