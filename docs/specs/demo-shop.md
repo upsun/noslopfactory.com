@@ -38,6 +38,8 @@ Simulated checkout presents an order summary and one explicit demo-order action.
 
 As approved by G/ on 2026-10-27 in [issue #4](https://github.com/upsun/noslopfactory.com/issues/4), add a flat $9 USD shipping fee once per non-empty cart. Empty carts have a $0 shipping fee and total. Show subtotal, shipping and total consistently in the mini cart, cart, checkout and fake confirmation. Persist the fee in new receipt snapshots; restore older receipts with no added fee.
 
+Free shipping (ADV-2332) amends that rule: shipping is $0 when the product subtotal, excluding shipping, is $40 USD or more. Below $40 the flat $9 fee still applies; for example, a $32 subtotal has a $41 total and does not qualify. The mini cart and the cart page show an accessible progress bar, capped at 100%, with “Add $x to get free shipping” below the threshold and “Free shipping unlocked” at or above it. The bar is hidden for an empty cart and recalculates immediately after additions, quantity changes and removals, in either direction. Checkout totals and new receipt snapshots use the same rule. Existing receipts restore exactly as saved, including a $9 fee charged above $40 before this change.
+
 ## Implementation and verification
 
 1. Add the shop framework integration (React/TanStack at first, Foldkit/Effect since 2026-11-24), shared design tokens, Astro content collection and nine products.

@@ -13,6 +13,8 @@ export const CART_KEY = 'noslopfactory.cart.v1';
 export const ORDER_KEY = 'noslopfactory.order.v1';
 export const MAX_QUANTITY = 99;
 export const SHIPPING_CENTS = 900;
+/** Product subtotal, shipping excluded, at which shipping becomes free. */
+export const FREE_SHIPPING_THRESHOLD_CENTS = 4000;
 const MAX_SAVED_LINES = 500;
 
 const Quantity = Schema.Int.check(
@@ -218,13 +220,40 @@ export function cartTotals(
       (findProduct(products, line.productId)?.priceCents ?? 0) * line.quantity,
     0,
   );
-  const shippingCents = lines.length ? SHIPPING_CENTS : 0;
+  const shippingCents = shippingFor(subtotalCents, lines.length > 0);
   return {
     subtotalCents,
     shippingCents,
     totalCents: subtotalCents + shippingCents,
   };
 }
+
+/** Empty carts and subtotals at or above the threshold ship free. */
+export const shippingFor = (subtotalCents: number, hasLines: boolean) =>
+  !hasLines || subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS
+    ? 0
+    : SHIPPING_CENTS;
+
+export interface FreeShippingProgress {
+  remainingCents: number;
+  percent: number;
+  isUnlocked: boolean;
+}
+
+/** Progress toward free shipping. The percentage rounds down and caps at 100. */
+export const freeShippingProgress = (
+  subtotalCents: number,
+): FreeShippingProgress => ({
+  remainingCents: Math.max(0, FREE_SHIPPING_THRESHOLD_CENTS - subtotalCents),
+  percent: Math.max(
+    0,
+    Math.min(
+      100,
+      Math.floor((subtotalCents * 100) / FREE_SHIPPING_THRESHOLD_CENTS),
+    ),
+  ),
+  isUnlocked: subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS,
+});
 
 export const orderTotals = (order: DemoOrder): Totals => ({
   subtotalCents: order.totalCents - order.shippingCents,
@@ -252,12 +281,13 @@ export function createOrder(
       image: productImage(product, line.color).src,
     });
   }
+  const { shippingCents, totalCents } = cartTotals(lines, products);
   return Option.some({
     reference,
     createdAt,
     lines: orderLines,
-    shippingCents: SHIPPING_CENTS,
-    totalCents: cartTotals(lines, products).totalCents,
+    shippingCents: shippingCents === 0 ? 0 : SHIPPING_CENTS,
+    totalCents,
   });
 }
 

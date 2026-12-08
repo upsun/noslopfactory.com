@@ -855,6 +855,31 @@ em {
   margin-top: 12px;
   font-size: 10px;
 }
+.free-shipping {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.free-shipping__message {
+  font-size: 13px;
+}
+.free-shipping__bar {
+  height: 8px;
+  border: 1px solid var(--n6-line-light);
+  border-radius: 999px;
+  background: var(--n6-paper);
+  overflow: hidden;
+}
+.free-shipping__fill {
+  height: 100%;
+  max-width: 100%;
+  background: var(--n6-ink);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+.free-shipping--unlocked .free-shipping__bar {
+  border-color: var(--n6-ink);
+}
 .order-summary__total {
   border-top: 1px solid var(--n6-line-light);
   margin-top: 24px;

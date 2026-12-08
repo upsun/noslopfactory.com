@@ -208,9 +208,13 @@ describe('simulated checkout', () => {
       expectOutMessage(Cart.OutMessage.PlacedOrder()),
       model((cart) => {
         expect(cart.lines).toEqual([]);
+        // A $64 subtotal ships free, so the receipt stores $0 shipping.
         expect(
-          Option.map(cart.maybeOrder, (order) => order.totalCents),
-        ).toEqual(Option.some(7300));
+          Option.map(cart.maybeOrder, (order) => [
+            order.shippingCents,
+            order.totalCents,
+          ]),
+        ).toEqual(Option.some([0, 6400]));
       }),
       Command.expectExact(Cart.SaveOrder, Cart.SaveCart({ lines: [] })),
       Command.resolveAllExact(
