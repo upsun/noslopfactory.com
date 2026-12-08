@@ -1,5 +1,5 @@
 import type { Html, HtmlBuilder } from 'foldkit/html';
-import type { Totals } from '../lib/cart';
+import { freeShippingProgress, type Totals } from '../lib/cart';
 import { money } from '../lib/catalog';
 import { catalogRouter } from './route';
 
@@ -61,6 +61,49 @@ export const orderTotalsView = <M>(
     [h.strong([], [totalLabel]), h.strong([], [money(totals.totalCents)])],
   ),
 ];
+
+/** Progress toward free shipping. Only rendered for a non-empty cart. */
+export const freeShippingProgressView = <M>(
+  h: HtmlBuilder<M>,
+  subtotalCents: number,
+): Html => {
+  const progress = freeShippingProgress(subtotalCents);
+  const message = progress.isUnlocked
+    ? 'Free shipping unlocked'
+    : `Add ${money(progress.remainingCents)} to get free shipping`;
+  return h.div(
+    [
+      h.Class(
+        progress.isUnlocked
+          ? 'free-shipping free-shipping--unlocked'
+          : 'free-shipping',
+      ),
+    ],
+    [
+      h.p([h.Class('free-shipping__message'), h.AriaLive('polite')], [message]),
+      h.div(
+        [
+          h.Class('free-shipping__bar'),
+          h.Role('progressbar'),
+          h.AriaLabel('Free shipping progress'),
+          h.AriaValuemin(0),
+          h.AriaValuemax(100),
+          h.AriaValuenow(progress.percent),
+          h.AriaValuetext(message),
+        ],
+        [
+          h.div(
+            [
+              h.Class('free-shipping__fill'),
+              h.Style({ width: `${progress.percent}%` }),
+            ],
+            [],
+          ),
+        ],
+      ),
+    ],
+  );
+};
 
 export const backToCollection = <M>(h: HtmlBuilder<M>) =>
   h.a(
