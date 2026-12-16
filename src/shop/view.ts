@@ -1,5 +1,5 @@
 import type { Html, HtmlBuilder } from 'foldkit/html';
-import type { Totals } from '../lib/cart';
+import { freeShippingProgress, type Totals } from '../lib/cart';
 import { money } from '../lib/catalog';
 import { catalogRouter } from './route';
 
@@ -61,6 +61,57 @@ export const orderTotalsView = <M>(
     [h.strong([], [totalLabel]), h.strong([], [money(totals.totalCents)])],
   ),
 ];
+
+/**
+ * The free-shipping message and progress bar. Pass a different id prefix per
+ * surface: the mini cart and the cart page can be in the DOM together.
+ */
+export const freeShippingProgressView = <M>(
+  h: HtmlBuilder<M>,
+  subtotalCents: number,
+  idPrefix: string,
+): Html => {
+  const { remainingCents, percent, isUnlocked } =
+    freeShippingProgress(subtotalCents);
+  const messageId = `${idPrefix}-free-shipping-message`;
+  const message = isUnlocked
+    ? 'Free shipping unlocked'
+    : `Add ${money(remainingCents)} to get free shipping`;
+  return h.div(
+    [
+      h.Class(
+        isUnlocked ? 'free-shipping free-shipping--unlocked' : 'free-shipping',
+      ),
+    ],
+    [
+      h.p(
+        [
+          h.Class('free-shipping__message'),
+          h.Id(messageId),
+          h.AriaLive('polite'),
+        ],
+        [message],
+      ),
+      h.div(
+        [
+          h.Class('free-shipping__track'),
+          h.Role('progressbar'),
+          h.AriaLabelledBy(messageId),
+          h.AriaValuemin(0),
+          h.AriaValuemax(100),
+          h.AriaValuenow(percent),
+          h.AriaValuetext(message),
+        ],
+        [
+          h.div(
+            [h.Class('free-shipping__fill'), h.Style({ width: `${percent}%` })],
+            [],
+          ),
+        ],
+      ),
+    ],
+  );
+};
 
 export const backToCollection = <M>(h: HtmlBuilder<M>) =>
   h.a(
