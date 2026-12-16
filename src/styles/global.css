@@ -868,6 +868,29 @@ em {
   margin-top: 16px;
   display: block;
 }
+.free-shipping {
+  margin-bottom: 24px;
+}
+.free-shipping__message {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.free-shipping__track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--n6-line-light);
+  overflow: hidden;
+}
+.free-shipping__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--n6-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .free-shipping__fill {
+    transition: width 0.2s ease-out;
+  }
+}
 .empty-page {
   min-height: 65vh;
   padding-block: 100px;
